@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "clawdhub": {
+      "version": "1.0.0",
+      "installedAt": 1777838522235
+    },
+    "baidu-search-1-1-0": {
+      "version": "1.0.0",
+      "installedAt": 1777838524793
+    }
+  }
+}
