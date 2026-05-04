@@ -36,3 +36,34 @@ with open('config.json', 'w') as f:
 
 ---
 记录时间：2026-05-02 02:37
+
+## 2026-05-05: AppleScript 日期范围查询语法错误教训
+
+### 问题描述
+多次尝试用 AppleScript 查询日历的日期范围事件，总是返回语法错误：`syntax error: 预期是"contained by"、"equal"、...`
+
+### 根本原因
+macOS 的 AppleScript **不支持** `whose start date is between X and Y` 这种日期范围查询语法。
+
+### 正确的语法
+```applescript
+-- 查询今天的事件
+whose start date is (current date)
+
+-- 或者使用比较运算符
+whose start date is greater than or equal to X and whose start date is less than Y
+```
+
+### 验证方法
+1. 先用简单的查询验证基础功能正常（如 `get events`）
+2. 逐步添加复杂条件
+3. 遇到语法错误时，查阅官方 AppleScript 文档
+
+### 教训总结
+- **AppleScript 语法严格** - macOS 的 AppleScript 语法比想象中严格
+- **日期范围查询需要特殊语法** - 不能用 `between X and Y`
+- **先验证基础功能** - 在添加复杂条件前先确认基础查询正常
+- **查阅官方文档** - AppleScript 语法与常见编程语言不同，需要查阅官方文档
+
+---
+记录时间：2026-05-05 05:40

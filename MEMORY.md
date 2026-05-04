@@ -64,6 +64,12 @@ _最近的重要事件、配置、决定..._
   - `GEMINI_API_KEY` + `BANANA_PRO_API_KEY` (paper2diagram)
   - `ZOTERO_CREDENTIALS` + python (social-media-scholar)
 
+### 用户位置与网络偏好
+- **位置**: 中国 🇨🇳
+- **GitHub 连接**: 不稳定，部分时间不可用
+- **Git-Notes 推送策略**: 网络不可用时静默跳过，不报错，等待网络可用时自动重试
+- **推送脚本**: `~/.openclaw/scripts/push-git-notes.sh`（支持自动重试）
+
 ### 工作环境
 - 主工作区：`/Users/jingbo/.openclaw/workspace`
 - 技能源：`/Users/jingbo/Desktop/OpenClaw/skills/`
