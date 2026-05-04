@@ -32,11 +32,35 @@ _最近的重要事件、配置、决定..._
 
 ## 重要记忆
 
+### elite-longterm-memory 技能已启用
+**2026-05-04 14:26** - 完成基础架构配置
+
+**已启用的记忆层**：
+1. **Layer 1 (Hot RAM)**: SESSION-STATE.md - 活动工作内存
+2. **Layer 2 (LanceDB)**: 向量记忆存储 + 语义搜索
+   - 嵌入提供商：Ollama (mxbai-embed-large, 1024 维)
+   - 自动捕获：✅ 启用
+   - 自动回忆：✅ 启用
+   - 数据库：~/.openclaw/memory/lancedb
+3. **Layer 3 (Git-Notes)**: Git 笔记持久化决策和记忆
+4. **Layer 4 (Curated)**: MEMORY.md + daily/ - 人工整理记忆
+
+**关键特性**：
+- 无需 API 密钥（使用本地 Ollama 嵌入）
+- 自动捕获重要对话（preferences, decisions, facts）
+- 支持语义搜索和回忆
+- Git 笔记提供分支感知的永久存储
+
+**待办**：
+- 定期整理 daily 日志到 MEMORY.md
+- 使用 memory_recall 和 memory_store 工具
+- 根据需要调整 recallMaxChars 和 captureMaxChars
+
 ### 技能配置
 - ✅ 53 个技能可直接使用
-- ⚠️ 6 个技能需要 API 密钥：
+- ✅ elite-longterm-memory 已配置（无需 API 密钥）
+- ⚠️ 5 个技能仍需要 API 密钥：
   - `NEMO_TOKEN` (ai-video-editor-hot, joyfun-ai-image-to-video, subtitle-generator-elevenlabs)
-  - `OPENAI_API_KEY` (elite-longterm-memory)
   - `GEMINI_API_KEY` + `BANANA_PRO_API_KEY` (paper2diagram)
   - `ZOTERO_CREDENTIALS` + python (social-media-scholar)
 
@@ -52,6 +76,7 @@ _最近的重要事件、配置、决定..._
 | :--- | :--- |
 | 2026-04-24 | 初始化 MEMORY.md |
 | 2026-04-28 | 系统升级至 v2026.4.25，修复插件注册表，显式配置 memory slot，完善配置管理 |
+| 2026-05-04 | 启用 elite-longterm-memory 技能（memory-lancedb + Git-Notes + SESSION-STATE.md）|
 
 ---
 

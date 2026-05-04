@@ -13,12 +13,16 @@
 [None yet]
 
 ## Pending Actions
-- [ ] 启用 Git-Notes 记忆层
-- [ ] 安装并配置 LanceDB
-- [ ] 初始化 Git 仓库的首次提交
+- [x] 启用 Git-Notes 记忆层
+- [x] 安装并配置 LanceDB
+- [x] 初始化 Git 仓库的首次提交
 
 ## Recent Decisions
-- [None yet]
+- ✅ 2026-05-04: 启用 elite-longterm-memory 技能
+  - memory-lancedb 插件已配置（Ollama 本地嵌入，无需 API 密钥）
+  - Git-Notes 已初始化
+  - SESSION-STATE.md 已创建
+  - 自动捕获和回忆已启用
 
 ## User Preferences
 - 称呼：八一姥爷
