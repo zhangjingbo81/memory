@@ -1,1 +1,80 @@
-测试记忆条目 2026-05-10 03:01:15 - 系统验证
+# Git-Notes 记忆层 - 每周整理 (2026-05-10)
+
+## 本周重要配置 (2026-05-04)
+
+### 1. 天气服务系统 🌤️
+- **主服务**: Open-Meteo API (免费、全球覆盖、无需 API 密钥)
+- **固定 6 城市**: 苏州、三亚、昆明、拉萨、巴厘岛、美娜多
+- **脚本**: `~/.openclaw/workspace/scripts/get-weather-multipoint.py`
+- **状态**: ✅ 稳定运行
+
+### 2. 日历系统 ⏰
+- **mac-calendar 技能**: 封装 AppleScript 查询 macOS 系统日历
+- **支持日历**: 个人、工作、飞行计划、家庭、提醒事项、生日、节假日、Siri 建议
+- **关键突破**: Python + AppleScript 组合，避免 AppleScript 日期比较语法陷阱
+
+### 3. 日历提醒 + 微信推送 📱
+- **脚本**: `~/.openclaw/workspace/scripts/calendar-reminder.py`
+- **定时任务**: 每天 10:00 (北京时间)
+- **Job ID**: `03a3e31b-854f-455e-8838-e4beb9a7ae3c`
+- **功能**: 自动检查节日、节气、生日，推送到微信
+
+### 4. Git-Notes 记忆层 📚
+- **远程仓库**: https://github.com/zhangjingbo81/memory.git
+- **引用空间**: refs/notes/git-openshell
+- **认证**: GitHub PAT (已配置)
+- **状态**: ✅ 已推送
+
+## LanceDB 记忆系统问题 ⚠️
+
+### 发现的问题
+1. ❌ **memory-lancedb-hybrid 插件未安装**
+   - 插件目录不存在: `~/.openclaw/workspace/skills/memory-lancedb-hybrid-1.2.1/plugin/`
+   - openclaw.json 缺少相关配置
+2. ❌ **自动记忆捕获功能失效**
+   - LanceDB 数据稀少: 仅 160B 元数据，无实际记忆数据
+
+### 待执行修复
+1. 安装 memory-lancedb-hybrid 插件
+2. 配置 openclaw.json 添加 memory-lancedb 插件
+3. 设置 embedding 模型、autoCapture、autoRecall 等配置
+4. 重启 Gateway 使配置生效
+5. 测试记忆捕获和搜索功能
+
+## 技术要点总结
+
+### AppleScript 日期比较避坑
+- ❌ 直接比较: `whose start date is between X and Y` 会报错
+- ✅ 正确做法: 用 Python 包装，先获取日期对象，再在 AppleScript 中使用 `date "字符串"` 格式
+
+### 天气服务选择
+- 主服务: Open-Meteo (JSON 格式，适合程序调用)
+- 备选: wttr.in (人类可读格式)
+- 避免: 高德地图 API (对印尼城市不支持)
+
+### Git-Notes 推送策略
+- 网络不可用时静默跳过，不报错
+- 等待网络可用时自动重试
+- 推送脚本: `~/.openclaw/scripts/push-git-notes.sh`
+
+## 系统状态总结
+
+| 组件 | 状态 | 说明 |
+|------|------|------|
+| 天气查询 | ✅ 就绪 | Open-Meteo + 多地点支持 |
+| 日历查询 | ✅ 就绪 | macOS 系统日历 + AppleScript |
+| 日历提醒 | ⏳ 待测试 | 每天 10:00 自动推送 (需添加事件) |
+| 微信推送 | ✅ 已配置 | openclaw-weixin 插件启用 |
+| Git-Notes | ✅ 已推送 | 记忆持久化完成 |
+| LanceDB 记忆 | ❌ 未就绪 | 插件未安装，待配置 |
+| MEMORY.md | ✅ 维护中 | 人工整理长期记忆 |
+
+## 下周待办
+- [ ] 安装 memory-lancedb-hybrid 插件
+- [ ] 配置 LanceDB 记忆系统
+- [ ] 测试日历提醒微信推送功能
+- [ ] 手动添加重要人物生日到"生日"日历
+- [ ] 定期整理 daily 日志到 MEMORY.md
+
+---
+*最后更新: 2026-05-10 09:00 (Asia/Shanghai)*
